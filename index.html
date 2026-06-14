@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Truong Toai Nguyen — Performance Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0C0F1A;
+    --surface: #141828;
+    --surface2: #1C2235;
+    --border: rgba(255,255,255,0.07);
+    --text: #E8EBF4;
+    --muted: #8891B0;
+    --accent: #4F8EF7;
+    --accent2: #38D9A9;
+    --accent3: #F7B84F;
+    --hero-grad: linear-gradient(135deg, #4F8EF7 0%, #38D9A9 100%);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(12,15,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    background: var(--hero-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ─── HERO ────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.25);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .hero h1 span {
+    background: var(--hero-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 580px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    background: var(--hero-grad);
+    color: #0C0F1A;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: var(--surface); }
+
+  /* ─── METRICS STRIP ───────────────────── */
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 0;
+  }
+  .metric-cell {
+    background: var(--bg);
+    padding: 40px 32px;
+    text-align: center;
+  }
+  .metric-number {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    background: var(--hero-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .metric-label {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* ─── SECTION LAYOUT ──────────────────── */
+  section {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+  .section-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+
+  /* ─── ABOUT ───────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .about-bio p {
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.75;
+  }
+  .about-bio p strong { color: var(--text); }
+  .tools-section h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    letter-spacing: 0.01em;
+  }
+  .badge.accent { background: rgba(79,142,247,0.12); border-color: rgba(79,142,247,0.3); color: var(--accent); }
+  .badge.green { background: rgba(56,217,169,0.1); border-color: rgba(56,217,169,0.25); color: var(--accent2); }
+  .badge.amber { background: rgba(247,184,79,0.1); border-color: rgba(247,184,79,0.25); color: var(--accent3); }
+
+  /* ─── CASE STUDIES ────────────────────── */
+  .case-studies { max-width: 840px; margin: 0 auto; padding: 80px 24px; }
+  .case-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .case-card.visible { opacity: 1; transform: translateY(0); }
+  .case-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--hero-grad);
+  }
+  .case-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .case-meta { flex: 1; }
+  .case-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .case-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .hero-metric {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .hero-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    background: var(--hero-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    display: block;
+  }
+  .hero-metric-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-top: 4px;
+    display: block;
+  }
+  .case-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .case-block h4 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .case-block p, .case-block ul {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .case-block ul { padding-left: 16px; }
+  .case-block ul li { margin-bottom: 4px; }
+  .case-block p strong, .case-block ul li strong { color: var(--text); }
+  .results-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .result-chip {
+    background: rgba(56,217,169,0.08);
+    border: 1px solid rgba(56,217,169,0.2);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent2);
+    line-height: 1.3;
+  }
+  .result-chip span {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ─── TIMELINE ────────────────────────── */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px; bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+  .tl-item {
+    padding-left: 28px;
+    margin-bottom: 40px;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .tl-item.visible { opacity: 1; transform: translateX(0); }
+  .tl-dot {
+    position: absolute;
+    left: -4px;
+    top: 8px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .tl-company {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .tl-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .tl-period {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .tl-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tl-bullets li {
+    font-size: 14.5px;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .tl-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+    font-size: 12px;
+    top: 3px;
+  }
+  .tl-bullets li strong { color: var(--text); }
+
+  /* ─── CONTACT ─────────────────────────── */
+  .contact-section {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    text-align: center;
+  }
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(79,142,247,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .contact-card h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+  }
+  .contact-card p {
+    color: var(--muted);
+    margin-bottom: 36px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .contact-links {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ─── FOOTER ──────────────────────────── */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─── DIVIDER ─────────────────────────── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    max-width: 840px;
+    margin: 0 auto;
+  }
+
+  /* ─── RESPONSIVE ──────────────────────── */
+  @media (max-width: 640px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .metrics-strip { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .case-body { grid-template-columns: 1fr; }
+    .case-header { flex-direction: column; }
+    .hero-metric { text-align: left; }
+    .hero-number { font-size: 36px; }
+    section, .case-studies, .contact-section { padding: 60px 20px; }
+    .contact-card { padding: 40px 24px; }
+  }
+
+  @media print {
+    body { background: white; color: black; }
+    nav, .hero-ctas { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Toai Nguyen</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Available for senior roles</div>
+  <h1>Performance<br><span>Marketing Lead</span></h1>
+  <p class="hero-sub">7+ years scaling paid media across Google &amp; Meta — managing $60K–$140K/month in Social Casino UA across Brazil, USA, India &amp; Nigeria.</p>
+  <div class="hero-ctas">
+    <a href="mailto:nguyencvic@gmail.com" class="btn-primary">Get in touch →</a>
+    <a href="https://linkedin.com/in/toai-nguyen-truong-b778a0148" target="_blank" class="btn-ghost">LinkedIn ↗</a>
+  </div>
+</div>
+
+<!-- METRICS STRIP -->
+<div class="metrics-strip">
+  <div class="metric-cell">
+    <div class="metric-number" data-count="7">0</div>
+    <div class="metric-label">Years in Performance<br>Marketing</div>
+  </div>
+  <div class="metric-cell">
+    <div class="metric-number" data-count="150" data-suffix="+">0</div>
+    <div class="metric-label">Advertiser Portfolios<br>Managed</div>
+  </div>
+  <div class="metric-cell">
+    <div class="metric-number" data-count="120" data-suffix="%+">0</div>
+    <div class="metric-label">Avg KPI<br>Achievement</div>
+  </div>
+  <div class="metric-cell">
+    <div class="metric-number" style="font-size:clamp(24px,3vw,40px)">$140K</div>
+    <div class="metric-label">Peak Monthly<br>Ad Spend Managed</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-eyebrow">Who I am</div>
+  <h2 class="section-title">Data-driven buyer.<br>Team builder. AI native.</h2>
+  <div class="about-grid">
+    <div class="about-bio">
+      <p>I've spent 7+ years inside Google and Meta partner environments — first as a consultant managing <strong>$800K+ in annual platform revenue</strong> for Vietnamese advertisers via TDCX/Google, then scaling Social Casino user acquisition across Southeast Asia and beyond.</p>
+      <p>My edge: I don't just run campaigns. I <strong>build systems</strong>. My proprietary Anchor Core analytics framework (powered by Claude AI) cut daily ad decision cycles from 4 hours to under 30 minutes — freeing teams to focus on strategy, not spreadsheets.</p>
+      <p>Currently at <strong>One One Media</strong> leading a 3–5 person performance team, owning CPI/CPA/ROAS targets across Brazil, USA, India, and Nigeria.</p>
+    </div>
+    <div class="tools-section">
+      <h3>Core Platforms</h3>
+      <div class="badges">
+        <span class="badge accent">Meta Ads Manager</span>
+        <span class="badge accent">Google Ads</span>
+        <span class="badge accent">Google UAC</span>
+        <span class="badge accent">Advantage+</span>
+        <span class="badge accent">TikTok Ads</span>
+      </div>
+      <h3>Analytics &amp; Data</h3>
+      <div class="badges">
+        <span class="badge green">GA4</span>
+        <span class="badge green">Looker Studio</span>
+        <span class="badge green">Google Tag Manager</span>
+        <span class="badge green">AI Anchor Core</span>
+      </div>
+      <h3>Specializations</h3>
+      <div class="badges">
+        <span class="badge amber">Social Casino UA</span>
+        <span class="badge amber">ROAS Optimization</span>
+        <span class="badge amber">Team Leadership</span>
+        <span class="badge amber">AI-Assisted Analytics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CASE STUDIES -->
+<div class="case-studies" id="cases">
+  <div class="section-eyebrow">Work</div>
+  <h2 class="section-title">Case Studies</h2>
+
+  <!-- CASE 1 -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-meta">
+        <span class="case-tag">Social Casino · One One Media · 2024–Present · $60K–$140K/month</span>
+        <h3 class="case-title">AI-Powered Analytics System That Eliminated 3.5h of Daily Manual Work</h3>
+      </div>
+      <div class="hero-metric">
+        <span class="hero-number">30<span style="font-size:0.5em">min</span></span>
+        <span class="hero-metric-label">vs. 4h before</span>
+      </div>
+    </div>
+
+    <div class="case-body">
+      <div class="case-block">
+        <h4>🎯 Challenge</h4>
+        <p>Media buyers were spending <strong>~4 hours daily</strong> manually scoring ad sets, rotating creatives, and analyzing time-of-day patterns — leaving no bandwidth for strategic work or rapid testing.</p>
+      </div>
+      <div class="case-block">
+        <h4>💡 Approach</h4>
+        <p>Designed an AI-native analytics framework (Anchor Core, built on Claude AI) to automate daily ad set scoring against CPA benchmarks, flag creative fatigue signals, and surface time-of-day anomalies automatically.</p>
+      </div>
+      <div class="case-block">
+        <h4>⚡ Execution</h4>
+        <ul>
+          <li>Mapped every manual decision step in existing workflow</li>
+          <li>Built automated scoring rules for CPA vs. benchmark</li>
+          <li>Integrated creative rotation logic with performance thresholds</li>
+          <li>Created daily dashboard with AI-generated action priorities</li>
+        </ul>
+      </div>
+      <div class="case-block">
+        <h4>🛠️ Tools Used</h4>
+        <div class="badges" style="margin-top:0">
+          <span class="badge accent">Claude AI</span>
+          <span class="badge green">Meta Ads API</span>
+          <span class="badge green">Looker Studio</span>
+          <span class="badge">Custom Scripts</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-row">
+      <div class="result-chip">30 min <span>Down from 4h/day</span></div>
+      <div class="result-chip">~88% <span>Time saved on analysis</span></div>
+      <div class="result-chip">Maintained 1.5x+ <span>Portfolio ROAS target</span></div>
+    </div>
+  </div>
+
+  <!-- CASE 2 -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-meta">
+        <span class="case-tag">Social Casino UA · One One Media · BR / US / IN / NG · $60K–$140K/month</span>
+        <h3 class="case-title">CPA Reduction of 25–35% in 60 Days Across Multi-Market Casino Campaigns</h3>
+      </div>
+      <div class="hero-metric">
+        <span class="hero-number">−35%</span>
+        <span class="hero-metric-label">CPA in 60 days</span>
+      </div>
+    </div>
+
+    <div class="case-body">
+      <div class="case-block">
+        <h4>🎯 Challenge</h4>
+        <p>Social Casino campaigns ($60K–$140K/month) across Brazil, USA, India, and Nigeria had inconsistent CPAs and underperforming creative-audience combinations. Bidding strategies hadn't been reviewed systematically in months.</p>
+      </div>
+      <div class="case-block">
+        <h4>💡 Approach</h4>
+        <p>Designed a quarterly experimentation roadmap. Ran structured tests across 8+ targeting strategies, 3 bidding models, and 20+ creative variants — with clear hypothesis → test → read → scale cycles.</p>
+      </div>
+      <div class="case-block">
+        <h4>⚡ Execution</h4>
+        <ul>
+          <li>Rebuilt bidding strategy framework from cost-cap to bid-cap hybrids</li>
+          <li>Implemented creative-audience matching based on cohort behavior data</li>
+          <li>Set up automated rules for budget reallocation at CPA thresholds</li>
+          <li>Mentored 3–5 specialists to execute and read tests independently</li>
+        </ul>
+      </div>
+      <div class="case-block">
+        <h4>🛠️ Tools Used</h4>
+        <div class="badges" style="margin-top:0">
+          <span class="badge accent">Meta Ads Manager</span>
+          <span class="badge green">Anchor Core Analytics</span>
+          <span class="badge">Custom Attribution</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-row">
+      <div class="result-chip">25–35% <span>CPA reduction</span></div>
+      <div class="result-chip">60 days <span>To achieve results</span></div>
+      <div class="result-chip">30%+ <span>Conversion efficiency lift</span></div>
+      <div class="result-chip">~40% <span>Faster specialist ramp-up</span></div>
+    </div>
+  </div>
+
+  <!-- CASE 3 -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-meta">
+        <span class="case-tag">Google Ads Consulting · TDCX on behalf of Google · KL</span>
+        <h3 class="case-title">$120K+ Incremental Spend Unlocked &amp; 1.8x Avg ROAS Improvement for 30+ Vietnamese Advertisers</h3>
+      </div>
+      <div class="hero-metric">
+        <span class="hero-number">$120K+</span>
+        <span class="hero-metric-label">Incremental annual spend</span>
+      </div>
+    </div>
+
+    <div class="case-body">
+      <div class="case-block">
+        <h4>🎯 Challenge</h4>
+        <p>30+ Vietnamese advertisers across Retail, Education, Technology, and Healthcare were under-investing in Google Ads due to poor ROAS and lack of strategic guidance. Quarterly KPIs at risk.</p>
+      </div>
+      <div class="case-block">
+        <h4>💡 Approach</h4>
+        <p>Identified highest-growth-potential accounts through performance audits. Built performance-linked upsell proposals that tied incremental budget to proven ROAS improvements — making ROI the anchor of every conversation.</p>
+      </div>
+      <div class="case-block">
+        <h4>⚡ Execution</h4>
+        <ul>
+          <li>Improved average Quality Score from <strong>4.2 → 7.1</strong> across accounts</li>
+          <li>Delivered 20–30% efficiency gains within 90-day onboarding windows</li>
+          <li>Identified and closed $120K+ in incremental annual ad spend</li>
+          <li>Maintained <strong>88%+ client retention</strong> (vs. 72% team average)</li>
+        </ul>
+      </div>
+      <div class="case-block">
+        <h4>🛠️ Tools Used</h4>
+        <div class="badges" style="margin-top:0">
+          <span class="badge accent">Google Ads</span>
+          <span class="badge green">GA4</span>
+          <span class="badge green">Looker Studio</span>
+          <span class="badge">Google Tag Manager</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-row">
+      <div class="result-chip">120%+ <span>Quarterly KPI achievement</span></div>
+      <div class="result-chip">1.8x <span>Avg ROAS improvement</span></div>
+      <div class="result-chip">−28% <span>CPA reduction</span></div>
+      <div class="result-chip">88% <span>Client retention rate</span></div>
+    </div>
+  </div>
+
+  <!-- CASE 4 -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-meta">
+        <span class="case-tag">Gaming UA · KingAds · SEA Markets · 2023–2024</span>
+        <h3 class="case-title">22% CPI Improvement &amp; 3x Faster Creative Iteration for $80K/Month Gaming Campaigns</h3>
+      </div>
+      <div class="hero-metric">
+        <span class="hero-number">−22%</span>
+        <span class="hero-metric-label">CPI improvement</span>
+      </div>
+    </div>
+
+    <div class="case-body">
+      <div class="case-block">
+        <h4>🎯 Challenge</h4>
+        <p>Gaming user acquisition campaigns ($50K–$80K/month budget) across SEA had slow creative cycles (5 days) and siloed channels, leading to missed optimization windows and plateauing CPI.</p>
+      </div>
+      <div class="case-block">
+        <h4>💡 Approach</h4>
+        <p>Restructured creative production and testing process. Built a cross-channel coordination framework between Google UAC, Meta Advantage+, and TikTok to ensure learnings transferred across platforms.</p>
+      </div>
+      <div class="case-block">
+        <h4>⚡ Execution</h4>
+        <ul>
+          <li>Cut creative turnaround from <strong>5 days → 2 days</strong> via streamlined briefing process</li>
+          <li>Implemented creative-audience testing matrix across Meta + UAC</li>
+          <li>Coordinated cross-channel bidding strategy for blended ROAS reporting</li>
+          <li>Ran 15%+ ROAS improvement across blended channel mix</li>
+        </ul>
+      </div>
+      <div class="case-block">
+        <h4>🛠️ Tools Used</h4>
+        <div class="badges" style="margin-top:0">
+          <span class="badge accent">Google UAC</span>
+          <span class="badge accent">Meta Advantage+</span>
+          <span class="badge accent">TikTok Ads</span>
+          <span class="badge green">Looker Studio</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-row">
+      <div class="result-chip">−22% <span>CPI improvement</span></div>
+      <div class="result-chip">2 days <span>Creative turnaround (was 5)</span></div>
+      <div class="result-chip">+15% <span>Blended ROAS improvement</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE TIMELINE -->
+<section id="experience">
+  <div class="section-eyebrow">Career</div>
+  <h2 class="section-title">Where I've worked</h2>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-company">One One Media · Ho Chi Minh City</div>
+      <div class="tl-role">Performance Marketing Team Lead</div>
+      <div class="tl-period">Nov 2024 – Present · Social Casino · $60K–$140K/month · BR, US, IN, NG</div>
+      <ul class="tl-bullets">
+        <li>Built and mentored <strong>3–5 specialist team</strong>; reduced ramp-up time by ~40% via SOPs + weekly coaching</li>
+        <li>Designed AI-powered Anchor Core analytics (Claude AI) — cut daily analysis from <strong>4h → under 30 min</strong></li>
+        <li>Achieved <strong>CPA reduction of 25–35%</strong> within 60 days through bidding overhaul and creative-audience matching</li>
+        <li>Maintained portfolio-level <strong>ROAS above 1.5x</strong> across all active markets</li>
+        <li>Ran quarterly experimentation roadmap: 8+ targeting strategies, 3 bidding models, 20+ creative variants</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-company">KingAds Co., Ltd. · Thailand</div>
+      <div class="tl-role">Senior Digital Marketer</div>
+      <div class="tl-period">Oct 2023 – May 2024 · Gaming · SEA Markets</div>
+      <ul class="tl-bullets">
+        <li>Managed <strong>$50K–$80K/month</strong> across Google Ads, Meta, and TikTok for gaming UA</li>
+        <li>Improved CPI by <strong>22%</strong> through creative-audience testing; cut creative cycle from 5 days → 2 days</li>
+        <li>Achieved <strong>15% blended ROAS improvement</strong> via coordinated cross-channel strategy</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-company">TDCX · on behalf of Google · Kuala Lumpur</div>
+      <div class="tl-role">Digital Marketing Consultant → Marketing Strategist</div>
+      <div class="tl-period">May 2020 – Jun 2023 · Multi-vertical · Vietnamese advertiser portfolio</div>
+      <ul class="tl-bullets">
+        <li>Managed portfolio contributing <strong>$800K+ in annual Google platform revenue</strong></li>
+        <li>Grew client LTV by <strong>35%</strong>; achieved <strong>88%+ retention</strong> vs. 72% team average</li>
+        <li>Identified and closed <strong>$120K+ in incremental annual spend</strong> via performance-linked proposals</li>
+        <li>Exceeded quarterly KPIs by <strong>120%+</strong> with avg ROAS improvement of 1.8x and CPA reduction of 28%</li>
+        <li>Mentored 2 junior consultants; drove <strong>18% QoQ team performance improvement</strong></li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-company">TDCX · on behalf of Google · Kuala Lumpur</div>
+      <div class="tl-role">Marketing Consultant</div>
+      <div class="tl-period">Sep 2018 – May 2020 · Google Ads onboarding &amp; optimization</div>
+      <ul class="tl-bullets">
+        <li>Supported 50+ advertisers; improved avg Quality Score from <strong>4.2 → 7.1</strong></li>
+        <li>Delivered <strong>20–30% efficiency gains</strong> within 90 days; exceeded onboarding quota by 25%</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-card">
+    <h2>Let's build something that scales.</h2>
+    <p>Looking for a senior performance marketer who combines deep media buying expertise with AI-native workflow design? Let's talk.</p>
+    <div class="contact-links">
+      <a href="mailto:nguyencvic@gmail.com" class="btn-primary">nguyencvic@gmail.com →</a>
+      <a href="https://linkedin.com/in/toai-nguyen-truong-b778a0148" target="_blank" class="btn-ghost">LinkedIn ↗</a>
+      <a href="tel:+84866690679" class="btn-ghost">+84 8666 906 79</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Truong Toai Nguyen · Senior Performance Marketing Manager · Ho Chi Minh City, Vietnam</p>
+</footer>
+
+<script>
+  // Counter animation
+  function animateCounter(el) {
+    const target = parseInt(el.getAttribute('data-count'));
+    const suffix = el.getAttribute('data-suffix') || '';
+    const duration = 1400;
+    const start = performance.now();
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(target * ease) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  // Intersection observer for all animated elements
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        if (el.hasAttribute('data-count')) {
+          animateCounter(el);
+          observer.unobserve(el);
+        } else {
+          el.classList.add('visible');
+          observer.unobserve(el);
+        }
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('[data-count]').forEach(el => observer.observe(el));
+  document.querySelectorAll('.case-card, .tl-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
